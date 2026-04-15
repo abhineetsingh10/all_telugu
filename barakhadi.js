@@ -125,7 +125,7 @@ d3.csv("barakhadi_all_users.csv", d => ({
   });
 
   // -------------------------------
-  // Milestone selector
+  // Milestone slider + play button
   // -------------------------------
   const maxMilestone = d3.max(
     fullData.map(d =>
@@ -135,18 +135,59 @@ d3.csv("barakhadi_all_users.csv", d => ({
     )
   );
 
-  const milestoneSelect = d3.select("#milestoneSelect");
+  const slider = document.getElementById("milestoneSlider");
+  const milestoneLabel = document.getElementById("milestoneLabel");
+  const playBtn = document.getElementById("playBtn");
+  const ticksContainer = document.getElementById("sliderTicks");
 
-  milestoneSelect.selectAll("option")
-    .data(d3.range(0, maxMilestone + 1))
-    .enter()
-    .append("option")
-    .attr("value", d => d)
-    .text(d => `M${d}`);
+  slider.max = maxMilestone;
+  slider.value = 0;
 
-  milestoneSelect.on("change", function () {
-    selectedMilestone = +this.value;
+  // Build tick labels
+  for (let i = 0; i <= maxMilestone; i++) {
+    const tick = document.createElement("span");
+    tick.textContent = `M${i}`;
+    ticksContainer.appendChild(tick);
+  }
+
+  function setMilestone(val) {
+    selectedMilestone = val;
+    slider.value = val;
+    milestoneLabel.textContent = `M${val}`;
     redraw();
+  }
+
+  slider.addEventListener("input", function () {
+    setMilestone(+this.value);
+  });
+
+  // Play / pause
+  let playTimer = null;
+  const PLAY_INTERVAL_MS = 900;
+
+  playBtn.addEventListener("click", function () {
+    if (playTimer) {
+      clearInterval(playTimer);
+      playTimer = null;
+      playBtn.textContent = "▶";
+      playBtn.classList.remove("playing");
+    } else {
+      // If already at end, restart from 0
+      if (selectedMilestone >= maxMilestone) setMilestone(0);
+      playBtn.textContent = "⏸";
+      playBtn.classList.add("playing");
+      playTimer = setInterval(() => {
+        const next = selectedMilestone + 1;
+        if (next > maxMilestone) {
+          clearInterval(playTimer);
+          playTimer = null;
+          playBtn.textContent = "▶";
+          playBtn.classList.remove("playing");
+        } else {
+          setMilestone(next);
+        }
+      }, PLAY_INTERVAL_MS);
+    }
   });
 
   // -------------------------------

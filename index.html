@@ -69,6 +69,90 @@
       font-size: 14px;
     }
 
+    /* ── Milestone slider row ── */
+    .slider-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slider-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: 480px;
+    }
+
+    #milestoneSlider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #ddd;
+      outline: none;
+      cursor: pointer;
+      accent-color: #1976D2;
+    }
+
+    #milestoneSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #1976D2;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    #milestoneSlider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 0 0;
+    }
+
+    .slider-ticks span {
+      font-size: 10px;
+      color: #888;
+      width: 0;
+      display: flex;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .milestone-badge {
+      background: #1976D2;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    #playBtn {
+      padding: 4px 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background: #1976D2;
+      color: white;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #playBtn:hover { background: #1565C0; }
+    #playBtn.playing { background: #E53935; }
+
     svg {
       display: block;
       margin: 0 auto;
@@ -100,9 +184,17 @@
 
   <label for="userSelect">User:</label>
   <select id="userSelect"></select>
+</div>
 
-  <label for="milestoneSelect">Milestone:</label>
-  <select id="milestoneSelect"></select>
+<!-- 🔹 MILESTONE SLIDER -->
+<div class="slider-row">
+  <button id="playBtn" title="Play / Pause">▶</button>
+  <label for="milestoneSlider">Milestone:</label>
+  <div class="slider-wrap">
+    <input type="range" id="milestoneSlider" min="0" value="0" step="1" />
+    <div class="slider-ticks" id="sliderTicks"></div>
+  </div>
+  <span id="milestoneLabel" class="milestone-badge">M0</span>
 </div>
 
   <!-- 🔹 SVG -->
