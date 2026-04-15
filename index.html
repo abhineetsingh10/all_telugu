@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Telugu Barakhadi – Syllable Acquisition</title>
+
+  <!-- D3 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #fafafa;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      color: #444;
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    select {
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+
+    svg {
+      display: block;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Telugu Barakhadi – Syllable Acquisition</h1>
+
+  <div class="subtitle">
+    Visualising how Telugu syllables are introduced, practiced, and mastered
+  </div>
+
+  <!-- 🔹 LEGEND -->
+  <div class="legend">
+    <span><span class="dot" style="background:#43A047;"></span> Familiar</span>
+    <span><span class="dot" style="background:#E53935;"></span> Seen</span>
+    <span><span class="dot" style="background:#E0E0E0; border:1px solid #ccc;"></span> Not Seen</span>
+  </div>
+
+  <!-- 🔹 CONTROLS -->
+<div class="controls">
+  <label for="viewMode">View:</label>
+  <select id="viewMode"></select>
+
+  <label for="userSelect">User:</label>
+  <select id="userSelect"></select>
+
+  <label for="milestoneSelect">Milestone:</label>
+  <select id="milestoneSelect"></select>
+</div>
+
+  <!-- 🔹 SVG -->
+  <svg id="chart"></svg>
+
+  <!-- 🔹 D3 logic -->
+  <script src="barakhadi.js"></script>
+
+</body>
+</html>
